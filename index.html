@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercedes Manager - Administration</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Ecran de Connexion -->
+    <div id="login-section" class="flex-center full-screen">
+        <div class="login-box">
+            <img src="logo.jpg" alt="Logo Mercedes" class="logo-mb">
+            
+            <h2>Mercedes Manager</h2>
+            <p>Espace Administration</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Utilisateur</label>
+                    <input type="text" id="username" value="admin" required>
+                </div>
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="password" value="admin" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Connexion</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Principale -->
+    <div id="app-section" class="hidden">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <img src="https://www.mercedes-benz.com/etc/designs/mb-group/brand-icons/mercedes-benz-star.svg" alt="Logo MB" class="sidebar-logo">
+                <span class="brand">MERCEDES</span>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active" data-view="dashboard"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                <a href="#" class="menu-item" data-view="users"><i class="fas fa-user-shield"></i> <span>Utilisateurs</span></a>
+                <a href="#" class="menu-item" data-view="clients"><i class="fas fa-users"></i> <span>Clients</span></a>
+                <a href="#" class="menu-item" data-view="vehicles"><i class="fas fa-car"></i> <span>Véhicules</span></a>
+                <a href="#" class="menu-item" data-view="orders"><i class="fas fa-clipboard-list"></i> <span>Commandes</span></a>
+                <a href="#" class="menu-item" data-view="invoices"><i class="fas fa-file-invoice-dollar"></i> <span>Factures</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <h1 id="view-title">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <select id="lang-toggle" class="lang-select">
+                        <option value="FR">FR</option>
+                        <option value="EN">EN</option>
+                        <option value="AR">AR</option>
+                    </select>
+                    <div class="user-info">
+                        <span>Administrateur</span>
+                        <button id="btn-logout" title="Déconnexion"><i class="fas fa-power-off"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-content">
+                <!-- Le contenu sera injecté ici par app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modale CRUD -->
+    <div id="crud-modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="modal-label">Formulaire</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="data-form"></form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Détails -->
+    <div id="detail-modal" class="modal hidden">
+        <div class="modal-card detail-card">
+            <div class="modal-head">
+                <h3>Fiche Détails</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="detail-content" class="modal-body"></div>
+            <div class="modal-footer">
+                <button id="btn-pdf" class="btn-pdf no-print"><i class="fas fa-file-pdf"></i> Export PDF / Imprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

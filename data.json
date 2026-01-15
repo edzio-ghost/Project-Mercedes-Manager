@@ -1,0 +1,25 @@
+{
+  "users": [
+    { "id": "U1", "name": "Admin Principal", "email": "admin@mercedes.com", "role": "admin", "lastLogin": "2023-11-20" },
+    { "id": "U2", "name": "Jean Gestion", "email": "jean@mercedes.com", "role": "employé", "lastLogin": "2023-11-19" }
+  ],
+  "clients": [
+    { "id": "C1", "name": "Alice Durand", "email": "alice@email.com", "phone": "0612345678", "city": "Paris" },
+    { "id": "C2", "name": "Robert Martin", "email": "robert@email.com", "phone": "0601020304", "city": "Lyon" },
+    { "id": "C3", "name": "Yassine Alami", "email": "y.alami@email.com", "phone": "0799887766", "city": "Casablanca" }
+  ],
+  "vehicles": [
+    { "id": "V1", "model": "Classe S 500", "year": 2024, "price": 125000, "status": "Disponible" },
+    { "id": "V2", "model": "EQE SUV 350", "year": 2023, "price": 95000, "status": "Vendu" },
+    { "id": "V3", "model": "AMG GT 63", "year": 2024, "price": 180000, "status": "Réservé" },
+    { "id": "V4", "model": "Classe C 220d", "year": 2023, "price": 55000, "status": "Disponible" }
+  ],
+  "orders": [
+    { "id": "O1", "clientId": "C1", "vehicleId": "V2", "date": "2023-10-15", "amount": 95000, "status": "Livrée" },
+    { "id": "O2", "clientId": "C3", "vehicleId": "V3", "date": "2023-11-01", "amount": 180000, "status": "Attente" }
+  ],
+  "invoices": [
+    { "id": "F1", "orderId": "O1", "date": "2023-10-16", "total": 95000, "status": "Payée" },
+    { "id": "F2", "orderId": "O2", "date": "2023-11-02", "total": 180000, "status": "Non-payée" }
+  ]
+}
